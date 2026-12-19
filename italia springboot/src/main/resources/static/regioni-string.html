@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" type="text/css" href="css/table.css">
+    <title>Elenco Regioni</title>
+</head>
+
+<body>
+    <h1>Elenco Regioni</h1>
+
+    <table id="tabella">
+        <caption>Elenco delle regioni</caption>
+        <tr>
+            <th>Id</th>
+            <th>Regione</th>
+            <th>Latitudine</th>
+            <th>Longitudine</th>
+        </tr>
+
+    </table>
+
+    <script>
+        const tabella = document.getElementById("tabella"); // metodo del DOM 
+
+        const json = '[{"id":1,"nome":"Piemonte","latitudine":45.066667,"longitudine":7.7},{"id":2,"nome":"Valle d\'Aosta/Vallée d\'Aoste","latitudine":45.737222,"longitudine":7.320556},{"id":3,"nome":"Lombardia","latitudine":45.464161,"longitudine":9.190336},{"id":4,"nome":"Trentino-Alto Adige/Südtirol","latitudine":46.066667,"longitudine":11.116667},{"id":5,"nome":"Veneto","latitudine":45.439722,"longitudine":12.331944},{"id":6,"nome":"Friuli-Venezia Giulia","latitudine":45.636111,"longitudine":13.804167},{"id":7,"nome":"Liguria","latitudine":44.411156,"longitudine":8.932661},{"id":8,"nome":"Emilia-Romagna","latitudine":44.493889,"longitudine":11.342778},{"id":9,"nome":"Toscana","latitudine":43.771389,"longitudine":11.254167},{"id":10,"nome":"Umbria","latitudine":43.1121,"longitudine":12.3888},{"id":11,"nome":"Marche","latitudine":43.616667,"longitudine":13.516667},{"id":12,"nome":"Lazio","latitudine":41.893056,"longitudine":12.482778},{"id":13,"nome":"Abruzzo","latitudine":42.354008,"longitudine":13.391992},{"id":14,"nome":"Molise","latitudine":41.561,"longitudine":14.6684},{"id":15,"nome":"Campania","latitudine":40.833333,"longitudine":14.25},{"id":16,"nome":"Puglia","latitudine":41.125278,"longitudine":16.866667},{"id":17,"nome":"Basilicata","latitudine":40.633333,"longitudine":15.8},{"id":18,"nome":"Calabria","latitudine":38.91,"longitudine":16.5875},{"id":19,"nome":"Sicilia","latitudine":38.115556,"longitudine":13.361389},{"id":20,"nome":"Sardegna","latitudine":39.216667,"longitudine":9.116667}]';
+
+
+        // creare un array di oggetti js a partire dalla stringa
+        const regioni = JSON.parse(json);
+
+        for (const regione of regioni) {
+            aggiungiRiga(regione);
+            console.log(regione);
+        }
+
+        function aggiungiRiga(regione) {
+            const tr = document.createElement("tr");
+
+            let td = document.createElement("td");
+            td.textContent = regione.id;
+            tr.appendChild(td);
+
+            td = document.createElement("td");
+            td.textContent = regione.nome;
+            tr.appendChild(td);
+
+            td = document.createElement("td");
+            td.textContent = regione.latitudine;
+            tr.appendChild(td);
+
+            td = document.createElement("td");
+            td.textContent = regione.longitudine;
+            tr.appendChild(td);
+
+            tabella.appendChild(tr);
+        }
+
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,26 @@
+ caption {
+     background-color: red;
+     font-weight: bold;
+     font-size: 1.2em;
+     text-align: left;
+ }
+
+ table,
+ th,
+ td {
+     border: 1px solid black;
+     margin: 5px;
+     padding: 3px;
+ }
+
+ tr:nth-child(odd) {
+     background-color: cornflowerblue;
+ }
+
+ tr:nth-child(even) {
+     background-color: lightblue;
+ }
+
+ tr:first-child {
+     background-color: gold;
+ }
