@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Utenti - Biblioteca</title>
+    <link rel="stylesheet" href="css/biblioteca.css">
+</head>
+
+<body>
+    <nav>
+        <a href="index.html">Biblioteca</a>
+        <a href="catalogo.html">Catalogo</a>
+        <a href="utenti.html">Utenti</a>
+        <a href="prestiti.html">Prestiti</a>
+    </nav>
+
+    <h1>Utenti</h1>
+
+    <p id="messaggio"></p>
+
+    <section>
+        <h2>Apri la scheda di un utente</h2>
+        <form id="formCerca">
+            <label>Id utente <input id="idCercato" type="number" min="1"></label>
+            <button type="submit">Apri</button>
+        </form>
+    </section>
+
+    <!-- la scheda resta nascosta finche' non si carica un utente -->
+    <section id="scheda" class="nascosto">
+        <h2 id="titoloScheda">Scheda</h2>
+        <p>Iscritto il <span id="dataIscrizione"></span>,
+           tessera valida fino al <span id="scadenzaTessera"></span></p>
+        <!-- gli stessi campi dell'iscrizione: il server li riceve con PUT -->
+        <form id="formModifica">
+            <label>Nome <input name="nome" type="text"></label>
+            <label>Cognome <input name="cognome" type="text"></label>
+            <label>Email <input name="email" type="text"></label>
+            <label>Tipo
+                <select name="tipo">
+                    <option value="STUDENTE">STUDENTE</option>
+                    <option value="DOCENTE">DOCENTE</option>
+                    <option value="ESTERNO">ESTERNO</option>
+                </select>
+            </label>
+            <button type="submit">Salva le modifiche</button>
+        </form>
+
+        <h2>Prestiti</h2>
+        <label><input id="soloAperti" type="checkbox" checked> solo quelli aperti</label>
+        <table id="tabellaPrestiti">
+            <thead>
+                <tr>
+                    <th>Id</th>
+                    <th>Titolo</th>
+                    <th>Esemplare</th>
+                    <th>Dal</th>
+                    <th>Scadenza</th>
+                    <th>Restituito il</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </section>
+
+    <section>
+        <h2>Iscrizione di un nuovo utente</h2>
+        <form id="formIscrizione">
+            <label>Nome <input name="nome" type="text"></label>
+            <label>Cognome <input name="cognome" type="text"></label>
+            <label>Email <input name="email" type="text"></label>
+            <label>Tipo
+                <select name="tipo">
+                    <option value="STUDENTE">STUDENTE</option>
+                    <option value="DOCENTE">DOCENTE</option>
+                    <option value="ESTERNO">ESTERNO</option>
+                </select>
+            </label>
+            <button type="submit">Iscrivi</button>
+        </form>
+    </section>
+
+    <script src="js/api.js"></script>
+    <script src="js/utenti.js"></script>
+</body>
+
+</html>

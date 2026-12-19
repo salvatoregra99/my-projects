@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pubblicazione - Biblioteca</title>
+    <link rel="stylesheet" href="css/biblioteca.css">
+</head>
+
+<body>
+    <nav>
+        <a href="index.html">Biblioteca</a>
+        <a href="catalogo.html">Catalogo</a>
+        <a href="utenti.html">Utenti</a>
+        <a href="prestiti.html">Prestiti</a>
+    </nav>
+
+    <!-- il titolo lo scrive lo script, quando arrivano i dati -->
+    <h1 id="titolo">Pubblicazione</h1>
+
+    <p id="messaggio"></p>
+
+    <section>
+        <h2>Scheda</h2>
+        <dl>
+            <dt>Id</dt>        <dd id="id"></dd>
+            <dt>Opera</dt>     <dd id="opera"></dd>
+            <dt>Editore</dt>   <dd id="editore"></dd>
+            <dt>Anno</dt>      <dd id="anno"></dd>
+            <dt>Lingua</dt>    <dd id="lingua"></dd>
+            <dt>Pagine</dt>    <dd id="pagine"></dd>
+            <dt>ISBN</dt>      <dd id="isbn"></dd>
+        </dl>
+    </section>
+
+    <section>
+        <h2>Esemplari</h2>
+        <!-- l'id dell'utente serve al bottone «Presta» di ogni riga -->
+        <label>Id dell'utente a cui prestare <input id="idUtente" type="number" min="1"></label>
+        <table id="tabella">
+            <thead>
+                <tr>
+                    <th>Codice</th>
+                    <th>Collocazione</th>
+                    <th>Disponibile</th>
+                    <th>Conservazione</th>
+                    <th></th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </section>
+
+    <section>
+        <h2>Nuovo esemplare</h2>
+        <!-- il codice di inventario lo assegna il server -->
+        <form id="formEsemplare">
+            <label>Collocazione <input id="collocazione" type="text" placeholder="facoltativa"></label>
+            <button type="submit">Registra</button>
+        </form>
+    </section>
+
+    <script src="js/api.js"></script>
+    <script src="js/pubblicazione.js"></script>
+</body>
+
+</html>

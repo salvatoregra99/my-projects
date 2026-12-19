@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prestiti - Biblioteca</title>
+    <link rel="stylesheet" href="css/biblioteca.css">
+</head>
+
+<body>
+    <nav>
+        <a href="index.html">Biblioteca</a>
+        <a href="catalogo.html">Catalogo</a>
+        <a href="utenti.html">Utenti</a>
+        <a href="prestiti.html">Prestiti</a>
+    </nav>
+
+    <h1>Prestiti</h1>
+
+    <p id="messaggio"></p>
+
+    <section>
+        <h2>Nuovo prestito</h2>
+        <!-- le date le calcola il server -->
+        <form id="formPrestito">
+            <label>Id utente <input id="idUtente" type="number" min="1"></label>
+            <label>Id esemplare <input id="idEsemplare" type="number" min="1"></label>
+            <button type="submit">Presta</button>
+        </form>
+    </section>
+
+    <section>
+        <h2>Prestiti scaduti</h2>
+        <p>
+            <button id="precedente" disabled>&laquo; Precedente</button>
+            <span id="infoPagina"></span>
+            <button id="successiva" disabled>Successiva &raquo;</button>
+        </p>
+        <table id="tabella">
+            <thead>
+                <tr>
+                    <th>Id</th>
+                    <th>Utente</th>
+                    <th>Titolo</th>
+                    <th>Esemplare</th>
+                    <th>Dal</th>
+                    <th>Scadenza</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </section>
+
+    <script src="js/api.js"></script>
+    <script src="js/prestiti.js"></script>
+</body>
+
+</html>

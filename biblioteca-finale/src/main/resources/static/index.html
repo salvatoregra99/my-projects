@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biblioteca</title>
+    <link rel="stylesheet" href="css/biblioteca.css">
+</head>
+
+<body>
+    <nav>
+        <a href="index.html">Biblioteca</a>
+        <a href="catalogo.html">Catalogo</a>
+        <a href="utenti.html">Utenti</a>
+        <a href="prestiti.html">Prestiti</a>
+    </nav>
+
+    <h1>Biblioteca</h1>
+
+    <p>Client dell'API REST della Biblioteca. Ogni pagina chiama gli
+       indirizzi di <code>/api</code> con <code>fetch</code> e mostra le
+       risposte JSON.</p>
+
+    <section>
+        <h2>Catalogo</h2>
+        <p><a href="catalogo.html">Ricerca delle pubblicazioni</a> per titolo,
+           editore, anno e lingua. Dal risultato si apre il dettaglio, con
+           gli esemplari: da li' si presta una copia, se ne registra una
+           nuova, se ne cambia lo stato.</p>
+    </section>
+
+    <section>
+        <h2>Utenti</h2>
+        <p><a href="utenti.html">Iscrizione, scheda e modifica</a> di un
+           utente, con i suoi prestiti.</p>
+    </section>
+
+    <section>
+        <h2>Prestiti</h2>
+        <p><a href="prestiti.html">Apertura di un prestito</a> ed elenco dei
+           prestiti scaduti, con la restituzione.</p>
+    </section>
+</body>
+
+</html>

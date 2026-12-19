@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catalogo - Biblioteca</title>
+    <link rel="stylesheet" href="css/biblioteca.css">
+</head>
+
+<body>
+    <nav>
+        <a href="index.html">Biblioteca</a>
+        <a href="catalogo.html">Catalogo</a>
+        <a href="utenti.html">Utenti</a>
+        <a href="prestiti.html">Prestiti</a>
+    </nav>
+
+    <h1>Catalogo</h1>
+
+    <section>
+        <h2>Ricerca</h2>
+        <!-- tutti i campi sono facoltativi: senza filtri si vede tutto -->
+        <form id="formRicerca">
+            <label>Titolo <input id="titolo" type="text"></label>
+            <label>Editore <input id="editore" type="text"></label>
+            <label>Anno <input id="anno" type="number" min="1000" max="2100"></label>
+            <label>Lingua <input id="lingua" type="text" placeholder="es. Italiano"></label>
+            <button type="submit">Cerca</button>
+        </form>
+    </section>
+
+    <p id="messaggio"></p>
+
+    <section>
+        <h2>Risultati</h2>
+        <p>
+            <button id="precedente" disabled>&laquo; Precedente</button>
+            <span id="infoPagina">Premere «Cerca»</span>
+            <button id="successiva" disabled>Successiva &raquo;</button>
+        </p>
+        <table id="tabella">
+            <thead>
+                <tr>
+                    <th>Id</th>
+                    <th>Titolo</th>
+                    <th>Editore</th>
+                    <th>Anno</th>
+                    <th>Lingua</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </section>
+
+    <!-- prima le funzioni comuni, poi lo script della pagina -->
+    <script src="js/api.js"></script>
+    <script src="js/catalogo.js"></script>
+</body>
+
+</html>
