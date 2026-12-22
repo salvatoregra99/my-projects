@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tracker Spese – Categorie</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>Tracker Spese</h1>
+            <p class="subtitle">Gestione categorie</p>
+        </header>
+
+        <section class="card">
+            <h2>Nuova categoria</h2>
+            <form id="form-categoria">
+                <input type="text" id="nome" placeholder="Nome categoria (es. Affitto)" maxlength="50" required>
+                <button type="submit">Aggiungi</button>
+            </form>
+            <p id="messaggio" class="messaggio"></p>
+        </section>
+
+        <section class="card">
+            <h2>Categorie</h2>
+            <ul id="lista-categorie" class="lista">
+            </ul>
+        </section>
+    </div>
+
+    <script src="/js/app.js"></script>
+</body>
+
+</html>
