@@ -18,6 +18,10 @@ import com.salvatore.tracker_spese.repository.SpesaRepository;
  * Il controller chiama questa classe; il service applica le regole
  * e usa i repository per leggere/scrivere sul database.
  */
+
+// * Il service è il 'cervello' dell'applicazione: decide cosa è valido, chiama
+// * i repository e lancia eccezioni quando una regola viene violata.
+
 @Service
 public class SpesaService {
 
@@ -35,11 +39,20 @@ public class SpesaService {
         return spesaRepository.findAll();
     }
 
-    // findById restituisce un Optional: se è vuoto, la lambda lancia NotFoundException
+    // findById restituisce un Optional: se è vuoto, la lambda lancia
+    // NotFoundException
     @Transactional(readOnly = true)
     public Spesa trovaPerId(Long id) {
         return spesaRepository.findById(id)
-                .orElseThrow(() -> new NotFoundException("Spesa con id " + id + " non trovata"));
+                .orElseThrow(() -> new NotFoundException("Spesa con id " + id + " non trovata")); /*
+                                                                                                   * orElseThrow(...):
+                                                                                                   * findById
+                                                                                                   * restituisce un
+                                                                                                   * Optional. Se è
+                                                                                                   * vuoto, la lambda
+                                                                                                   * lancia
+                                                                                                   * NotFoundException
+                                                                                                   */
     }
 
     // Prima controllo che la categoria esista: se no è 404, non una lista vuota.

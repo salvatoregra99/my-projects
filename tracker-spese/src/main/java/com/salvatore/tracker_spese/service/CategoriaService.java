@@ -15,6 +15,9 @@ import com.salvatore.tracker_spese.repository.CategoriaRepository;
  * Il controller chiamerà questa classe; il service applica le regole
  * e usa il repository per leggere/scrivere sul database.
  */
+
+// * Il service è il 'cervello' dell'applicazione: decide cosa è valido, chiama
+// * i repository e lancia eccezioni quando una regola viene violata.
 @Service
 public class CategoriaService {
 
@@ -58,7 +61,7 @@ public class CategoriaService {
         categoriaRepository.findByNome(nuovoNome)
                 .filter(altra -> !altra.getId().equals(id)) // filter: va avanti solo se è un'ALTRA categoria (id
                                                             // diverso da questa).
-                                                            
+
                 .ifPresent(altra -> { // ifPresent: se esiste davvero un'altra categoria con lo stesso nome, 409
                                       // Conflict.
                     throw new ConflictException("Esiste già una categoria con nome '" + nuovoNome + "'");

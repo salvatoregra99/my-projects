@@ -5,6 +5,8 @@ import java.time.LocalDate;
 
 import com.salvatore.tracker_spese.entity.Spesa;
 
+// ! DTO: cosa esce verso il client
+
 /**
  * Dati di una spesa restituiti al client.
  * Contiene la categoria come DTO annidato, così la risposta JSON

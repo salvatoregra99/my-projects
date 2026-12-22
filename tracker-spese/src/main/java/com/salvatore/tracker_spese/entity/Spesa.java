@@ -32,16 +32,16 @@ public class Spesa {
     // Importo obbligatorio: BigDecimal evita errori di arrotondamento dei double.
     // precision = 10 cifre totali, scale = 2 decimali (es. 12345678.90)
     @Column(nullable = false, precision = 10, scale = 2)
-    private BigDecimal importo;
+    private BigDecimal importo; // BigDecimal per l'importo: evita gli errori di arrotondamento dei double
 
     // Data della spesa: solo giorno, mese e anno
     @Column(nullable = false)
-    private LocalDate data;
+    private LocalDate data; // LocalDate per la data: solo giorno, mese, anno
 
     // Molte spese possono appartenere alla stessa categoria.
     // Una categoria non può essere eliminata se ha spese: il service lo controlla.
     // LAZY: la categoria si carica solo quando serve, quindi la query della spesa è più leggera.
-    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @ManyToOne(fetch = FetchType.LAZY, optional = false) // ! @ManyToOne: molte spese appartengono a una sola categoria.
     @JoinColumn(name = "categoria_id", nullable = false)
     private Categoria categoria;
 

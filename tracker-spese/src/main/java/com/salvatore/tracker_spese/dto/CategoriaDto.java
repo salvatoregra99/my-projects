@@ -2,6 +2,7 @@ package com.salvatore.tracker_spese.dto;
 
 import com.salvatore.tracker_spese.entity.Categoria;
 
+// ! DTO: cosa esce verso il client
 /**
  * Dati di una categoria che viaggiano tra controller e client.
  * È un record: campi immutabili, costruttore e getter generati da Java.

@@ -13,6 +13,9 @@ import com.salvatore.tracker_spese.entity.Spesa;
  * L'implementazione la genera Spring Data a runtime.
  * JpaRepository<Spesa, Long> = entity gestita + tipo della chiave primaria.
  */
+
+// !  I metodi base (save, findAll, findById, delete, existsById) arrivano già pronti da JpaRepository. 
+
 public interface SpesaRepository extends JpaRepository<Spesa, Long> {
 
     // La categoria sulla Spesa è LAZY e open-in-view è disattivato:

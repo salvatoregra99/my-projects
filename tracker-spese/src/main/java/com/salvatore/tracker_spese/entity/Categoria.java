@@ -11,14 +11,15 @@ import jakarta.persistence.Table;
  * Categoria di spesa (es. Affitto, Carburante, Cibo).
  * Viene mappata sulla tabella "categoria" del database.
  */
-@Entity
-@Table(name = "categoria")
+@Entity // @Entity dice a JPA che questa classe è una tabella
+@Table(name = "categoria") // @Table(name = "categoria") le dà il nome esatto.
 public class Categoria {
 
     // Chiave primaria: con IDENTITY il valore lo genera il database
     // (auto-increment)
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Id // @Id segna la chiave primaria
+    @GeneratedValue(strategy = GenerationType.IDENTITY) // @GeneratedValue(strategy = IDENTITY) significa che l'id lo
+                                                        // genera il database in automatico
     private Long id;
 
     // Nome obbligatorio, unico e lungo al massimo 50 caratteri.
