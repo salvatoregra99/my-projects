@@ -8,11 +8,8 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
-/**
- * Gestione centralizzata delle eccezioni.
- * Intercetta le eccezioni lanciate dai controller/service
- * e le traduce in risposte HTTP coerenti.
- */
+// !  Gestisce in un unico punto gli errori di tutti i controller e restituisce al client una risposta HTTP chiara
+
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
