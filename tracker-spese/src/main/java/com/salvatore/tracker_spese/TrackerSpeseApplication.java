@@ -15,3 +15,5 @@ public class TrackerSpeseApplication {
 // ? http://localhost:8080/ FRONTEND
 
 // ! http://localhost:8080/api/categorie JSON
+
+// * http://localhost:8080/api/spese JSON

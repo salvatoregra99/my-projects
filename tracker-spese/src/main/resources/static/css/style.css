@@ -51,17 +51,48 @@ form {
     gap: 0.5rem;
 }
 
-input[type="text"] {
+input[type="text"],
+input[type="number"],
+input[type="date"],
+select {
     flex: 1;
     padding: 0.65rem 0.9rem;
     border: 1px solid #ddd;
     border-radius: 8px;
     font-size: 0.95rem;
+    font-family: inherit;
+    background: #fff;
+    color: inherit;
 }
 
-input[type="text"]:focus {
+input[type="text"]:focus,
+input[type="number"]:focus,
+input[type="date"]:focus,
+select:focus {
     outline: none;
     border-color: #4f46e5;
+}
+
+/* Form spesa: i campi vanno uno sotto l'altro */
+.form-spesa {
+    flex-direction: column;
+}
+
+/* Importo e data sulla stessa riga */
+.form-spesa .riga {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.form-spesa button {
+    align-self: flex-start;
+}
+
+.totale {
+    color: #333;
+    font-weight: 600;
+    font-size: 0.95rem;
+    margin-bottom: 0.5rem;
 }
 
 button {
@@ -117,6 +148,30 @@ button.elimina:hover {
 
 .lista li:last-child {
     border-bottom: none;
+}
+
+.lista .dettagli {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    min-width: 0;
+}
+
+.lista .riga-alta {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+}
+
+.lista .importo {
+    color: #4f46e5;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.lista .riga-bassa {
+    color: #666;
+    font-size: 0.85rem;
 }
 
 .lista .id {

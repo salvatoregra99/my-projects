@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tracker Spese – Categorie</title>
+    <title>Tracker Spese</title>
     <link rel="stylesheet" href="/css/style.css">
 </head>
 
@@ -12,8 +12,31 @@
     <div class="container">
         <header>
             <h1>Tracker Spese</h1>
-            <p class="subtitle">Gestione categorie</p>
+            <p class="subtitle">Categorie e spese</p>
         </header>
+
+        <section class="card">
+            <h2>Nuova spesa</h2>
+            <form id="form-spesa" class="form-spesa">
+                <input type="text" id="descrizione" placeholder="Descrizione (es. Pieno auto)" maxlength="255">
+                <div class="riga">
+                    <input type="number" id="importo" placeholder="Importo" step="0.01" min="0.01" required>
+                    <input type="date" id="data" required>
+                </div>
+                <select id="categoria-spesa" required>
+                    <option value="">Scegli una categoria</option>
+                </select>
+                <button type="submit">Aggiungi spesa</button>
+            </form>
+            <p id="messaggio-spesa" class="messaggio"></p>
+        </section>
+
+        <section class="card">
+            <h2>Spese</h2>
+            <p id="totale-spese" class="totale"></p>
+            <ul id="lista-spese" class="lista">
+            </ul>
+        </section>
 
         <section class="card">
             <h2>Nuova categoria</h2>
