@@ -1,7 +1,9 @@
 package com.salvatore.tracker_spese.repository;
 
 import java.util.List;
+import java.util.Optional;
 
+import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import com.salvatore.tracker_spese.entity.Spesa;
@@ -13,7 +15,19 @@ import com.salvatore.tracker_spese.entity.Spesa;
  */
 public interface SpesaRepository extends JpaRepository<Spesa, Long> {
 
+    // La categoria sulla Spesa è LAZY e open-in-view è disattivato:
+    // senza EntityGraph il DTO proverebbe a leggere la categoria fuori
+    // dalla transazione (LazyInitializationException).
+    @Override
+    @EntityGraph(attributePaths = "categoria")
+    List<Spesa> findAll();
+
+    @Override
+    @EntityGraph(attributePaths = "categoria")
+    Optional<Spesa> findById(Long id);
+
     // Query derivata: SELECT ... FROM spesa WHERE categoria_id = ?
+    @EntityGraph(attributePaths = "categoria")
     List<Spesa> findByCategoriaId(Long categoriaId);
 
     // SELECT COUNT(*) > 0 ... WHERE categoria_id = ?
