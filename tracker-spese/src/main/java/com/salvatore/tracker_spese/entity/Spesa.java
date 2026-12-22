@@ -13,6 +13,8 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
+// ! Rappresenta una tabella del database: ogni oggetto corrisponde a una riga
+
 /**
  * Spesa registrata dall'utente (es. "Pieno auto" 45,50 € il 2026-12-01).
  * Viene mappata sulla tabella "spesa" del database.
@@ -40,7 +42,8 @@ public class Spesa {
 
     // Molte spese possono appartenere alla stessa categoria.
     // Una categoria non può essere eliminata se ha spese: il service lo controlla.
-    // LAZY: la categoria si carica solo quando serve, quindi la query della spesa è più leggera.
+    // LAZY: la categoria si carica solo quando serve, quindi la query della spesa è
+    // più leggera.
     @ManyToOne(fetch = FetchType.LAZY, optional = false) // ! @ManyToOne: molte spese appartengono a una sola categoria.
     @JoinColumn(name = "categoria_id", nullable = false)
     private Categoria categoria;

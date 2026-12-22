@@ -19,7 +19,9 @@ import org.springframework.web.bind.annotation.RestController;
 import com.salvatore.tracker_spese.dto.SpesaDto;
 import com.salvatore.tracker_spese.service.SpesaService;
 
-/**
+// ! // Riceve le richieste, le passa al service e restituisce la risposta
+
+/*
  * Endpoint REST per le spese.
  * Il controller si occupa solo di HTTP: riceve la richiesta,
  * chiama il service e costruisce la risposta.
@@ -70,7 +72,7 @@ public class SpesaController {
     /**
      * POST /api/spese
      * Body atteso: { "descrizione": "Pieno auto", "importo": 45.50,
-     *                "data": "2026-12-01", "categoriaId": 1 }
+     * "data": "2026-12-01", "categoriaId": 1 }
      * Risposta: 201 Created + la spesa creata.
      */
     @PostMapping
@@ -115,7 +117,7 @@ public class SpesaController {
     /**
      * Body per la creazione.
      * Esempio JSON: { "descrizione": "Cena", "importo": 30.00,
-     *                 "data": "2026-12-20", "categoriaId": 2 }
+     * "data": "2026-12-20", "categoriaId": 2 }
      */
     public record CreaSpesaRequest(
             String descrizione,

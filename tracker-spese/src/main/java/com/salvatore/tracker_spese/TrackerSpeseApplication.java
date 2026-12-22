@@ -3,6 +3,8 @@ package com.salvatore.tracker_spese;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
+// ! Punto di partenza dell'applicazione: avvia Spring Boot
+
 @SpringBootApplication
 public class TrackerSpeseApplication {
 

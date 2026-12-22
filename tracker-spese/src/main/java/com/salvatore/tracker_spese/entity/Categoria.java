@@ -7,6 +7,7 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
+// ! Rappresenta una tabella del database: ogni oggetto corrisponde a una riga
 /**
  * Categoria di spesa (es. Affitto, Carburante, Cibo).
  * Viene mappata sulla tabella "categoria" del database.

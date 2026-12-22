@@ -19,8 +19,7 @@ import com.salvatore.tracker_spese.repository.SpesaRepository;
  * e usa i repository per leggere/scrivere sul database.
  */
 
-// * Il service è il 'cervello' dell'applicazione: decide cosa è valido, chiama
-// * i repository e lancia eccezioni quando una regola viene violata.
+// ! Il service è il 'cervello' dell'applicazione: decide cosa è valido, chiama i repository e lancia eccezioni quando una regola viene violata.
 
 @Service
 public class SpesaService {

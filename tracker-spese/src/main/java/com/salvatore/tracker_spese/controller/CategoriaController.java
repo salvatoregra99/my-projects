@@ -17,7 +17,9 @@ import org.springframework.web.bind.annotation.RestController;
 import com.salvatore.tracker_spese.entity.Categoria;
 import com.salvatore.tracker_spese.service.CategoriaService;
 
-/**
+// ! // Riceve le richieste, le passa al service e restituisce la risposta 
+
+/*
  * Endpoint REST per le categorie di spesa.
  * Il controller si occupa solo di HTTP: riceve la richiesta,
  * chiama il service e costruisce la risposta.
