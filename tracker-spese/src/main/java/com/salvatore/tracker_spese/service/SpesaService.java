@@ -35,12 +35,14 @@ public class SpesaService {
         return spesaRepository.findAll();
     }
 
+    // findById restituisce un Optional: se è vuoto, la lambda lancia NotFoundException
     @Transactional(readOnly = true)
     public Spesa trovaPerId(Long id) {
         return spesaRepository.findById(id)
                 .orElseThrow(() -> new NotFoundException("Spesa con id " + id + " non trovata"));
     }
 
+    // Prima controllo che la categoria esista: se no è 404, non una lista vuota.
     @Transactional(readOnly = true)
     public List<Spesa> trovaPerCategoria(Long categoriaId) {
         // Se la categoria non esiste l'errore giusto è 404, non una lista vuota

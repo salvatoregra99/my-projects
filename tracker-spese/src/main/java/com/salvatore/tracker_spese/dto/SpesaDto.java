@@ -12,25 +12,28 @@ import com.salvatore.tracker_spese.entity.Spesa;
  * (spring.jpa.open-in-view=false).
  */
 public record SpesaDto(
-        Long id,
-        String descrizione,
-        BigDecimal importo,
-        LocalDate data,
-        CategoriaDto categoria) {
+                // Converte l'entity nel DTO e mette dentro anche CategoriaDto:
+                // così il JSON della spesa è completo senza leggere relazioni lazy fuori dalla
+                // transazione.
+                Long id,
+                String descrizione,
+                BigDecimal importo,
+                LocalDate data,
+                CategoriaDto categoria) {
 
-    /**
-     * Converte un'entity Spesa nel suo DTO.
-     * La categoria deve essere già caricata (il service la carica sempre).
-     */
-    public static SpesaDto da(Spesa spesa) {
-        CategoriaDto categoria = spesa.getCategoria() == null
-                ? null
-                : CategoriaDto.da(spesa.getCategoria());
-        return new SpesaDto(
-                spesa.getId(),
-                spesa.getDescrizione(),
-                spesa.getImporto(),
-                spesa.getData(),
-                categoria);
-    }
+        /**
+         * Converte un'entity Spesa nel suo DTO.
+         * La categoria deve essere già caricata (il service la carica sempre).
+         */
+        public static SpesaDto da(Spesa spesa) {
+                CategoriaDto categoria = spesa.getCategoria() == null
+                                ? null
+                                : CategoriaDto.da(spesa.getCategoria());
+                return new SpesaDto(
+                                spesa.getId(),
+                                spesa.getDescrizione(),
+                                spesa.getImporto(),
+                                spesa.getData(),
+                                categoria);
+        }
 }

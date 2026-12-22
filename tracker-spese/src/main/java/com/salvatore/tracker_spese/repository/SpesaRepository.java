@@ -22,6 +22,8 @@ public interface SpesaRepository extends JpaRepository<Spesa, Long> {
     @EntityGraph(attributePaths = "categoria")
     List<Spesa> findAll();
 
+    // @EntityGraph fa una JOIN e porta la categoria insieme alla spesa.
+    // Senza questo, convertire la spesa in DTO dà LazyInitializationException.
     @Override
     @EntityGraph(attributePaths = "categoria")
     Optional<Spesa> findById(Long id);

@@ -56,8 +56,11 @@ public class CategoriaService {
         // Conflitto solo se il nome appartiene a una categoria DIVERSA da questa.
         // Se l'utente rinvia lo stesso nome che ha già, non è un errore.
         categoriaRepository.findByNome(nuovoNome)
-                .filter(altra -> !altra.getId().equals(id))
-                .ifPresent(altra -> {
+                .filter(altra -> !altra.getId().equals(id)) // filter: va avanti solo se è un'ALTRA categoria (id
+                                                            // diverso da questa).
+                                                            
+                .ifPresent(altra -> { // ifPresent: se esiste davvero un'altra categoria con lo stesso nome, 409
+                                      // Conflict.
                     throw new ConflictException("Esiste già una categoria con nome '" + nuovoNome + "'");
                 });
 
