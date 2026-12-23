@@ -14,14 +14,15 @@ import com.salvatore.tracker_spese.entity.Spesa;
  * JpaRepository<Spesa, Long> = entity gestita + tipo della chiave primaria.
  */
 
-// !  I metodi base (save, findAll, findById, delete, existsById) arrivano già pronti da JpaRepository. 
+// ! I metodi base (save, findAll, findById, delete, existsById) arrivano già
+// pronti da JpaRepository.
 
 public interface SpesaRepository extends JpaRepository<Spesa, Long> {
 
     // La categoria sulla Spesa è LAZY e open-in-view è disattivato:
     // senza EntityGraph il DTO proverebbe a leggere la categoria fuori
     // dalla transazione (LazyInitializationException).
-    @Override
+    @Override         // ? L'overriding riscrive nella sottoclasse un metodo del padre con la stessa firma
     @EntityGraph(attributePaths = "categoria")
     List<Spesa> findAll();
 
