@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Tracker Spese</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+        .login-container {
+            max-width: 400px;
+            margin: 4rem auto;
+        }
+
+        .login-card {
+            background: #fff;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+        }
+
+        .login-card h1 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            text-align: center;
+        }
+
+        .login-card .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        .login-card form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .login-card label {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #333;
+            display: block;
+            margin-bottom: 0.3rem;
+        }
+
+        .login-card input[type="text"],
+        .login-card input[type="password"] {
+            width: 100%;
+            padding: 0.7rem 0.9rem;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-family: inherit;
+        }
+
+        .login-card input:focus {
+            outline: none;
+            border-color: #4f46e5;
+        }
+
+        .login-card button {
+            width: 100%;
+            margin-top: 0.5rem;
+            padding: 0.75rem;
+            font-size: 1rem;
+        }
+
+        .error-message {
+            background: #fef2f2;
+            color: #dc2626;
+            border: 1px solid #fecaca;
+            border-radius: 8px;
+            padding: 0.75rem;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            text-align: center;
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="login-container">
+        <div class="login-card">
+            <h1>Tracker Spese</h1>
+            <p class="subtitle">Accedi al tuo account</p>
+
+            <!-- Messaggio di errore -->
+            <div id="error-message" class="error-message">
+                Username o password non corretti
+            </div>
+
+            <form method="post" action="/login">
+                <div>
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" required autofocus>
+                </div>
+
+                <div>
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required>
+                </div>
+
+                <button type="submit">Accedi</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Mostra il messaggio di errore se presente nell'URL
+        if (window.location.search.includes('error')) {
+            document.getElementById('error-message').style.display = 'block';
+        }
+
+        function getCookie(name) {
+            const value = document.cookie
+                .split('; ')
+                .find(row => row.startsWith(name + '='));
+            return value ? decodeURIComponent(value.split('=')[1]) : '';
+        }
+
+        document.getElementById('login-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const csrfToken = getCookie('XSRF-TOKEN');
+
+            try {
+                const res = await fetch('/login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                        'X-XSRF-TOKEN': csrfToken
+                    },
+                    body: new URLSearchParams({
+                        username: username,
+                        password: password
+                    })
+                });
+
+                // Login riuscito → vai alla home
+                if (res.redirected || res.status === 302 || res.ok) {
+                    window.location.href = '/';
+                } else {
+                    window.location.href = '/login.html?error';
+                }
+            } catch (err) {
+                console.error('Errore durante il login', err);
+                window.location.href = '/login.html?error';
+            }
+        });
+    </script>
+</body>
+
+</html>
