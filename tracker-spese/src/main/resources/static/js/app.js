@@ -15,6 +15,43 @@ const categoriaSpesaEl = document.getElementById('categoria-spesa');
 const messaggioSpesaEl = document.getElementById('messaggio-spesa');
 const totaleSpeseEl = document.getElementById('totale-spese');
 
+// ------------------------------------------------------------------
+// Sicurezza (CSRF)
+// ------------------------------------------------------------------
+
+// Restituisce il valore di un cookie, oppure stringa vuota
+function leggiCookie(nome) {
+    const riga = document.cookie.split('; ').find(c => c.startsWith(nome + '='));
+    return riga ? decodeURIComponent(riga.substring(nome.length + 1)) : '';
+}
+
+// Come fetch, ma aggiunge l'header con il CSRF token.
+// Va usata per le richieste che modificano dati (POST, DELETE)
+function fetchConCsrf(url, opzioni = {}) {
+    return fetch(url, {
+        ...opzioni,
+        headers: {
+            ...opzioni.headers, // mantiene per esempio Content-Type
+            'X-XSRF-TOKEN': leggiCookie('XSRF-TOKEN')
+        }
+    });
+}
+// ------------------------------------------------------------------
+// Logout
+// ------------------------------------------------------------------
+async function logout() {
+    try {
+        // Deve essere una POST + CSRF token
+        await fetchConCsrf('/logout', {
+            method: 'POST'
+        });
+    } catch (err) {
+        console.error('Errore durante il logout', err);
+    } finally {
+        // Forziamo il ritorno alla home (Spring farà il redirect al login)
+        window.location.href = '/';
+    }
+}
 // Carica categorie e spese all'avvio
 document.addEventListener('DOMContentLoaded', async () => {
     // la data di oggi come valore iniziale del campo data
@@ -41,7 +78,7 @@ formSpesaEl.addEventListener('submit', async (e) => {
     }
 
     try {
-        const res = await fetch(API_SPESE, {
+        const res = await fetchConCsrf(API_SPESE, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
@@ -111,7 +148,7 @@ async function eliminaSpesa(id) {
     if (!confirm('Eliminare questa spesa?')) return;
 
     try {
-        const res = await fetch(`${API_SPESE}/${id}`, { method: 'DELETE' });
+        const res = await fetchConCsrf(`${API_SPESE}/${id}`, { method: 'DELETE' });
         if (!res.ok) {
             mostraMessaggioSpesa('Errore durante l\'eliminazione', true);
             return;
@@ -157,7 +194,7 @@ formCategoriaEl.addEventListener('submit', async (e) => {
     if (!nome) return;
 
     try {
-        const res = await fetch(API_CATEGORIE, {
+        const res = await fetchConCsrf(API_CATEGORIE, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ nome })
@@ -222,7 +259,7 @@ async function eliminaCategoria(id) {
     if (!confirm('Eliminare questa categoria?')) return;
 
     try {
-        const res = await fetch(`${API_CATEGORIE}/${id}`, { method: 'DELETE' });
+        const res = await fetchConCsrf(`${API_CATEGORIE}/${id}`, { method: 'DELETE' });
         if (!res.ok) {
             let testo = 'Errore durante l\'eliminazione';
             try {
