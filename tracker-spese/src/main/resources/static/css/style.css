@@ -185,3 +185,29 @@ button.elimina:hover {
     font-style: italic;
     padding: 0.5rem 0;
 }
+
+/* ------------------------------------------------------------------
+   Logout
+   ------------------------------------------------------------------ */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    text-align: left;
+    /* sovrascrive il text-align: center precedente */
+}
+
+.logout-btn {
+    padding: 0.5rem 1rem;
+    background-color: #ef4444;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    white-space: nowrap;
+}
+
+.logout-btn:hover {
+    background-color: #dc2626;
+}
